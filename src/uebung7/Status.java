@@ -6,9 +6,9 @@ package uebung7;
  * @author Fenja und Thorben
  */
 public enum Status {
-    /** Bestellung wurde angelegt */
+    /** Bestellung angelegt */
     NEW,
-    /** Bestellung wird gerade verarbeitet */
+    /** Bestellung wird jezt verarbeitet */
     PROCESSING,
     /** Bestellung wurde abgeschlossen */
     COMPLETED,

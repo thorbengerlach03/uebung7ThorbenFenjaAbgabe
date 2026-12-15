@@ -1,3 +1,5 @@
+package Tests;
+
 import Exceptions.OutOfStockException;
 import org.junit.jupiter.api.Test;
 import uebung7.Product;
@@ -15,8 +17,8 @@ public class ProductTest {
     /**
      * Testet, ob reduceStock den Bestand um die richtige Menge verringert
      *
-     * Bei einem Bestand von 4 und einer Reduzierung um 1
-     * muss der Bestand danach 3 sein
+     * Bei einem Bestand von 4 und bei abzug um 1 muss der Bestand danach 3 sein
+     *
      */
     @Test
     void reduceStock() {
@@ -27,8 +29,8 @@ public class ProductTest {
     }
 
     /**
-     * Testet, ob eine OutOfStockException geworfen wird,
-     * wenn mehr reduziert werden soll als auf Lager ist
+     * Testet, ob eine OutOfStockException geworfen wird,wenn mehr reduziert werden soll als auf Lager ist
+     *
      */
     @Test
     void OutStock(){

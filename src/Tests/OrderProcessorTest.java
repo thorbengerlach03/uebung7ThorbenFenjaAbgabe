@@ -1,3 +1,5 @@
+package Tests;
+
 import org.junit.jupiter.api.Test;
 import uebung7.*;
 
@@ -14,8 +16,7 @@ import static uebung7.Status.NEW;
 public class OrderProcessorTest {
 
     /**
-     * Testet, ob eine gültige Bestellung nach der Verarbeitung
-     * den Status COMPLETED hat
+     * Wie testen ob eine gültige Bestellung nach der Verarbeitung den Status COMPLETED hat
      */
     @Test
     void auftragsbearbeitung(){
@@ -36,8 +37,8 @@ public class OrderProcessorTest {
      * Testet, ob zwei Threads gleichzeitig dasselbe Produkt bestellen können
      * und der Lagerbestand danach richtig ist
      *
-     * Bei einem Bestand von 4 und zwei Bestellungen mit je 1 Stück
-     * muss der Bestand danach 2 sein
+     * Bei einem Bestand von 4 und zwei Bestellungen mit je 1 Stück muss der Bestand danach 2 sein
+     *
      */
     @Test
     void ThreadTest(){
@@ -62,11 +63,11 @@ public class OrderProcessorTest {
     }
 
     /**
-     * Testet, ob eine Bestellung den Status FAILED bekommt,
-     * wenn mehr bestellt wird als auf Lager ist
+     * ES wird gestetet ob eine bestellung den Status FAILED bekommt,
+     * wenn mehr bestellt wird als auf lager ist
      *
-     * Bei einem Bestand von 1 und einer Bestellung von 3 Stück
-     * muss die Verarbeitung fehlschlagen
+     * Bei einem Bestand von 1 und einer bestellung von 3 Stück muss die verarbeitung fehlschlagen
+     *
      */
     @Test
     void statusFailedTest(){

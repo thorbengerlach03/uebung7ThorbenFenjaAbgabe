@@ -16,22 +16,29 @@ public class Product {
     /**
      * Erzeugt ein neues Produkt
      *
-     * @param id die ID des Produkts, darf nicht negativ sein
-     * @param name der Name des Produkts, darf nicht null oder leer sein
-     * @param price der Preis des Produkts, muss größer als 0 sein
-     * @param stockQuantity der Lagerbestand, muss größer als 0 sein
+     * @param id die ID des Produkts darf nicht negativ sein
+     * @param name der Name des Produkts darf nicht null oder leer sein
+     * @param price der Preis des Produkts muss größer als 0 sein
+     * @param stockQuantity der Lagerbestand muss größer als 0 sein
      * @throws IllegalArgumentException wenn der Name leer ist, die ID negativ ist
      *                                  oder der Preis kleiner oder gleich 0 ist
      * @throws OutOfStockException wenn der Lagerbestand kleiner oder gleich 0 ist
      */
     public Product(int id, String name, double price, int stockQuantity){
-        if(name ==null || name.isBlank()){throw new IllegalArgumentException("Name darf nicht leer sein");}
-        if(id < 0 || price <=0) {throw new IllegalArgumentException(" Die  Id darf nicht kleiner als 0 sein");}
-        if(stockQuantity <=0){throw new OutOfStockException("Der Artikel ist nicht mehr erhältlich");}
-        this.id=id;
-        this.name=name;
-        this.price =price;
-        this.stockQuantity =stockQuantity;
+        if(name ==null || name.isBlank()){
+            throw new IllegalArgumentException("Name darf nicht leer sein");
+        }
+        if(id < 0 || price <=0) {
+            throw new IllegalArgumentException(" Die  Id darf nicht kleiner als 0 sein");
+        }
+        if(stockQuantity <=0){
+            throw new OutOfStockException("Der Artikel ist nicht mehr erhältlich");
+        }
+
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.stockQuantity = stockQuantity;
     }
 
     /**
@@ -72,10 +79,10 @@ public class Product {
      * @throws OutOfStockException wenn nicht genug Bestand vorhanden ist
      */
     public synchronized void reduceStock(int amount){
-        if(getStockQuantity() <=0 || getStockQuantity() < amount){
-            throw new OutOfStockException("Von dem Artikel sind nur noch " + getStockQuantity() + "  stück auf lager, bitte pass die bestellung an");
+        if(getStockQuantity() <= 0 || getStockQuantity() < amount){
+            throw new OutOfStockException("Es sind nur noch " + getStockQuantity() + "  stück auf Lager pass die bestellung an");
         }
-        stockQuantity = stockQuantity -amount;
+        stockQuantity = stockQuantity - amount;
     }
 
 }

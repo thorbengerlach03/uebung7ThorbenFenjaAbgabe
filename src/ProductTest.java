@@ -20,7 +20,7 @@ public class ProductTest {
      */
     @Test
     void reduceStock() {
-        Product p1 = new Product(2, "Seife",2.0,4);
+        Product p1 = new Product(2, "Hose",2.0,4);
         p1.reduceStock(1);
         assertEquals(3, p1.getStockQuantity());
 
@@ -33,7 +33,7 @@ public class ProductTest {
     @Test
     void OutStock(){
         assertThrows(OutOfStockException.class,() ->{
-            Product p1=new Product(2, "Seife",2.0,2);
+            Product p1=new Product(2, "Hose",2.0,2);
             p1.reduceStock(3);
         });
     }

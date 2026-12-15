@@ -19,8 +19,8 @@ public class OrderProcessorTest {
      */
     @Test
     void auftragsbearbeitung(){
-        Product product = new Product(23,"Seife", 2.0, 23);
-        Order order =new Order(12,product,2, Status.NEW );
+        Product product = new Product(23,"Hose", 2.0, 23);
+        Order order =new Order(12, product,2, Status.NEW );
         OrderProcessor processor = new OrderProcessor(order);
         processor.start();
 
@@ -42,12 +42,15 @@ public class OrderProcessorTest {
     @Test
     void ThreadTest(){
         Product product = new Product(23,"Seife", 2.0, 4);
-        Order order =new Order(12,product,1, Status.NEW );
-        Order order2 =new Order(13,product,1, Status.NEW);
+        Order order = new Order(12,product,1, Status.NEW );
+        Order order2 = new Order(13,product,1, Status.NEW);
+
         OrderProcessor processor = new OrderProcessor(order);
         OrderProcessor processor2 =new OrderProcessor(order2);
+
         processor.start();
         processor2.start();
+
         try{
             processor.join();
             processor2.join();
@@ -68,11 +71,16 @@ public class OrderProcessorTest {
     @Test
     void statusFailedTest(){
         Product product = new Product(23,"Seife", 2.0, 1);
-        Order order =new Order(12,product,3, Status.NEW );
+        Order order = new Order(12,product,3, Status.NEW );
+
         OrderProcessor processor = new OrderProcessor(order);
+
         processor.start();
-        try{processor.join();} catch (InterruptedException e) {
-            System.out.println("Fehler" + e.getCause());
+
+        try{
+            processor.join();
+        } catch (InterruptedException e) {
+            System.out.println("Fehler " + e.getCause());
         }
 
         assertEquals(Status.FAILED, order.getStatus());

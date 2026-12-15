@@ -12,6 +12,7 @@ import Exceptions.OutOfStockException;
  * @author Fenja und Thorben
  */
 public class OrderProcessor extends Thread{
+
     private Order order;
 
     /**
@@ -21,8 +22,10 @@ public class OrderProcessor extends Thread{
      * @throws IllegalArgumentException wenn die Bestellung null ist
      */
     public OrderProcessor(Order order){
-        if(order==null){throw new IllegalArgumentException("Order darf nicht null sein");}
-        this.order=order;
+        if(order == null){
+            throw new IllegalArgumentException("Order kann nicht null sein");
+        }
+        this.order = order;
     }
 
     /**
@@ -34,7 +37,9 @@ public class OrderProcessor extends Thread{
     @Override
     public void run(){
         try{processingOrder();
-        } catch (OrderProcessingException e){order.changeStatus(Status.FAILED);
+        } catch (OrderProcessingException e){
+
+            order.changeStatus(Status.FAILED);
             System.out.println(e.getMessage());
         }
     }
@@ -55,10 +60,12 @@ public class OrderProcessor extends Thread{
             Product product= order.getProduct();
             product.reduceStock(order.getQuantity());
             order.changeStatus(Status.COMPLETED);
+
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             System.out.println(e.getMessage());
             throw new OrderProcessingException( "Die Bestellung fehlgeschlagen");
+
         } catch (IllegalArgumentException | OutOfStockException e){
             System.out.println(e.getMessage());
             throw new OrderProcessingException("Die Bestellung fehlgeschlagen");
